@@ -5,31 +5,83 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cupones y Ofertas Mercado Libre</title>
  
-<style>body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f3f4f6; margin: 0; padding: 20px; color: #1f2937; }
-  header { max-width: 900px; margin: 0 auto 25px; text-align: center; background: linear-gradient(135deg, #ffe600 0%, #fff066 100%); padding: 24px 20px; border-radius: 14px; box-shadow: 0 4px 12px rgba(45,50,119,0.08); }
-  h1 { margin: 0 0 8px; font-size: 25px; font-weight: 800; color: #2d3277; }
-  p.sub { margin: 0; font-size: 14px; color: #374151; }
-  .filtros { max-width: 900px; margin: 0 auto 20px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-  .btn-cat { background: #fff; border: 1px solid #ddd; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 13px; color: #4b5563; }
-  .btn-cat.activo { background: #2d3277; color: #fff; border-color: #2d3277; }
-  .grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
-  .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 3px 10px rgba(0,0,0,0.06); border: 1px solid #eaeaea; display: flex; flex-direction: column; justify-content: space-between; }
-  .badge { display: inline-block; background: #e6f7ee; color: #00a650; font-weight: 700; font-size: 11px; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; width: fit-content; }
-  .descuento { font-size: 25px; font-weight: 900; color: #2d3277; margin: 0 0 6px; }
-  .titulo { font-size: 15px; font-weight: 600; margin: 0 0 8px; line-height: 1.35; }
-  .cond { font-size: 12px; color: #6b7280; margin: 0 0 14px; }
-  .codigo-box { background: #f8faff; border: 1.5px dashed #3483fa; padding: 9px; border-radius: 8px; text-align: center; font-family: monospace; font-size: 15px; font-weight: 800; color: #2d3277; margin-bottom: 12px; }
-  .btn-ver { display: block; text-align: center; background: #3483fa; color: #fff; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: 700; font-size: 14px; }
-  .btn-ver:hover { background: #2968c8; }
-  #estado { text-align: center; color: #666; margin-top: 40px; }
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at top, #fff9c4 0%, #f0f4f8 45%, #e2e8f0 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px 16px 50px;
+    color: #1e293b;
+  }
+  header {
+    max-width: 920px;
+    margin: 0 auto 28px;
+    text-align: center;
+    background: linear-gradient(135deg, #ffe600 0%, #ffd000 100%);
+    padding: 32px 24px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(45, 50, 119, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+  }
+  .avatar {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    margin-bottom: 12px;
+    background: #fff;
+  }
+  h1 { margin: 0 0 8px; font-size: 28px; font-weight: 900; color: #2d3277; letter-spacing: -0.5px; }
+  p.sub { margin: 0 auto; max-width: 540px; font-size: 15px; color: #334155; line-height: 1.4; }
+  .buscador-box { max-width: 480px; margin: 18px auto 0; }
+  #buscador {
+    width: 100%; padding: 12px 18px; border-radius: 30px; border: none;
+    font-size: 14px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); outline: none;
+  }
+  .filtros { max-width: 920px; margin: 0 auto 24px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .btn-cat {
+    background: rgba(255,255,255,0.85); border: 1px solid #cbd5e1; padding: 9px 18px;
+    border-radius: 24px; cursor: pointer; font-weight: 700; font-size: 13px; color: #475569;
+  }
+  .btn-cat.activo { background: #2d3277; color: #fff; border-color: #2d3277; box-shadow: 0 4px 10px rgba(45,50,119,0.25); }
+  .grid { max-width: 920px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 18px; }
+  .card {
+    background: #ffffff; border-radius: 16px; padding: 20px;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06); border: 1px solid #f1f5f9;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .badge { display: inline-block; background: #dcfce7; color: #00a650; font-weight: 800; font-size: 11px; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; width: fit-content; }
+  .descuento { font-size: 28px; font-weight: 900; color: #2d3277; margin: 0 0 6px; }
+  .titulo { font-size: 16px; font-weight: 700; margin: 0 0 8px; line-height: 1.35; color: #0f172a; }
+  .cond { font-size: 12.5px; color: #64748b; margin: 0 0 16px; }
+  .codigo-box {
+    background: #f0f7ff; border: 1.5px dashed #3483fa; padding: 10px; border-radius: 10px;
+    text-align: center; font-family: monospace; font-size: 15px; font-weight: 800; color: #2d3277; margin-bottom: 12px;
+  }
+  .btn-ver {
+    display: block; text-align: center; background: #3483fa; color: #fff; text-decoration: none;
+    padding: 13px; border-radius: 10px; font-weight: 700; font-size: 14px;
+  }
+  .btn-ver:hover { background: #2563eb; }
+  #estado { text-align: center; color: #64748b; margin-top: 40px; }
 </style>
+
 </head>
 <body>
 
   <header>
+    <img src="logo.png" alt="Compras Inteligentes" class="avatar">
     <h1>Cupones Destacados</h1>
     <p class="sub">Seleccioná tu categoría, copiá el código y aprovechá los descuentos vigentes</p>
-  </header>
+<div class="buscador-box">
+  <input type="text" id="buscador" placeholder="Buscar cupón, marca o categoría..." oninput="buscarCupones(this.value)">
+</div>
+
+</header>
 
   <div class="filtros" id="filtros"></div>
   <div class="grid" id="contenedor"></div>
@@ -121,6 +173,36 @@
         </div>
       `).join("");
     }
+function buscarCupones(texto) {
+  const q = texto.toLowerCase().trim();
+  const catActiva = document.querySelector(".btn-cat.activo")?.innerText || "Todas";
+  const base = catActiva === "Todas" ? todosLosCupones : todosLosCupones.filter(c => c.categoria === catActiva);
+  const filtrados = base.filter(c =>
+    c.titulo.toLowerCase().includes(q) ||
+    c.categoria.toLowerCase().includes(q) ||
+    c.descuento.toLowerCase().includes(q) ||
+    c.condiciones.toLowerCase().includes(q)
+  );
+  const cont = document.getElementById("contenedor");
+  if (filtrados.length === 0) {
+    cont.innerHTML = "<p style='grid-column:1/-1;text-align:center;'>No encontramos cupones con esa búsqueda.</p>";
+    return;
+  }
+  cont.innerHTML = filtrados.map(c => `
+    <div class="card">
+      <div>
+        <span class="badge">${c.categoria}</span>
+        <div class="descuento">${c.descuento}</div>
+        <h3 class="titulo">${c.titulo}</h3>
+        <p class="cond">${c.condiciones} • Vence: ${c.vencimiento}</p>
+      </div>
+      <div>
+        <div class="codigo-box">${c.codigo}</div>
+        <a class="btn-ver" href="${c.link}" target="_blank" rel="nofollow sponsored" onclick="if('${c.codigo}'.toLowerCase()!=='sin código'){navigator.clipboard.writeText('${c.codigo}');this.innerText='¡Código copiado! Abriendo...';this.style.background='#00a650';}">Copiar código e ir a Mercado Libre</a>
+      </div>
+    </div>
+  `).join("");
+}
 
     cargarCupones();
   </script>
