@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cupones y Ofertas Mercado Libre</title>
+ 
+<style>body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f3f4f6; margin: 0; padding: 20px; color: #1f2937; }
+  header { max-width: 900px; margin: 0 auto 25px; text-align: center; background: linear-gradient(135deg, #ffe600 0%, #fff066 100%); padding: 24px 20px; border-radius: 14px; box-shadow: 0 4px 12px rgba(45,50,119,0.08); }
+  h1 { margin: 0 0 8px; font-size: 25px; font-weight: 800; color: #2d3277; }
+  p.sub { margin: 0; font-size: 14px; color: #374151; }
+  .filtros { max-width: 900px; margin: 0 auto 20px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .btn-cat { background: #fff; border: 1px solid #ddd; padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 13px; color: #4b5563; }
+  .btn-cat.activo { background: #2d3277; color: #fff; border-color: #2d3277; }
+  .grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+  .card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 3px 10px rgba(0,0,0,0.06); border: 1px solid #eaeaea; display: flex; flex-direction: column; justify-content: space-between; }
+  .badge { display: inline-block; background: #e6f7ee; color: #00a650; font-weight: 700; font-size: 11px; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; width: fit-content; }
+  .descuento { font-size: 25px; font-weight: 900; color: #2d3277; margin: 0 0 6px; }
+  .titulo { font-size: 15px; font-weight: 600; margin: 0 0 8px; line-height: 1.35; }
+  .cond { font-size: 12px; color: #6b7280; margin: 0 0 14px; }
+  .codigo-box { background: #f8faff; border: 1.5px dashed #3483fa; padding: 9px; border-radius: 8px; text-align: center; font-family: monospace; font-size: 15px; font-weight: 800; color: #2d3277; margin-bottom: 12px; }
+  .btn-ver { display: block; text-align: center; background: #3483fa; color: #fff; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: 700; font-size: 14px; }
+  .btn-ver:hover { background: #2968c8; }
+  #estado { text-align: center; color: #666; margin-top: 40px; }
+</style>
+</head>
+<body>
+
+  <header>
+    <h1>Cupones Destacados</h1>
+    <p class="sub">Seleccioná tu categoría, copiá el código y aprovechá los descuentos vigentes</p>
+  </header>
+
+  <div class="filtros" id="filtros"></div>
+  <div class="grid" id="contenedor"></div>
+  <p id="estado">Cargando cupones...</p>
+
+  <script>
+    // PEGÁ TU ENLACE CSV ENTRE LAS COMILLAS DE ABAJO:
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTsXoaWUFfnGeimRaoYuVchHch15k32abMoaFYi5pF83K9mD3853bCzZWPDc3YZUXO_KwufGUo8IWr4/pub?gid=0&single=true&output=csv";
+
+    let todosLosCupones = [];
+
+    function parseCSV(texto) {
+      const filas = [];
+      let fila = [], celda = "", enComillas = false;
+      for (let i = 0; i < texto.length; i++) {
+        const c = texto[i], sig = texto[i + 1];
+        if (c === '"' && enComillas && sig === '"') { celda += '"'; i++; }
+        else if (c === '"') { enComillas = !enComillas; }
+        else if (c === ',' && !enComillas) { fila.push(celda.trim()); celda = ""; }
+        else if ((c === '\n' || c === '\r') && !enComillas) {
+          if (celda !== "" || fila.length > 0) { fila.push(celda.trim()); filas.push(fila); }
+          fila = []; celda = "";
+          if (c === '\r' && sig === '\n') i++;
+        } else { celda += c; }
+      }
+      if (celda !== "" || fila.length > 0) { fila.push(celda.trim()); filas.push(fila); }
+      return filas;
+    }
+
+    async function cargarCupones() {
+      try {
+        const res = await fetch(SHEET_CSV_URL);
+        const csv = await res.text();
+        const filas = parseCSV(csv);
+        const hoy = new Date().toISOString().split('T')[0];
+
+        todosLosCupones = filas.slice(1).map(f => ({
+          categoria: f[0] || "General",
+          titulo: f[1] || "",
+          descuento: f[2] || "",
+          codigo: f[3] || "Sin código",
+          condiciones: f[4] || "",
+          vencimiento: f[5] || "2099-12-31",
+          link: f[6] || "#"
+        })).filter(c => c.titulo && c.vencimiento >= hoy);
+
+        document.getElementById("estado").style.display = "none";
+        crearFiltros();
+        mostrarCupones("Todas");
+      } catch (e) {
+        document.getElementById("estado").innerText = "Error al cargar los cupones. Revisá el enlace CSV.";
+      }
+    }
+
+    function crearFiltros() {
+      const cats = ["Todas", ...new Set(todosLosCupones.map(c => c.categoria))];
+      const div = document.getElementById("filtros");
+      div.innerHTML = cats.map((cat, idx) =>
+        `<button class="btn-cat ${idx === 0 ? 'activo' : ''}" onclick="filtrar('${cat}', this)">${cat}</button>`
+      ).join("");
+    }
+
+    function filtrar(cat, btn) {
+      document.querySelectorAll(".btn-cat").forEach(b => b.classList.remove("activo"));
+      btn.classList.add("activo");
+      mostrarCupones(cat);
+    }
+
+    function mostrarCupones(cat) {
+      const lista = cat === "Todas" ? todosLosCupones : todosLosCupones.filter(c => c.categoria === cat);
+      const cont = document.getElementById("contenedor");
+      if (lista.length === 0) {
+        cont.innerHTML = "<p style='grid-column:1/-1;text-align:center;'>No hay cupones activos en esta categoría.</p>";
+        return;
+      }
+      cont.innerHTML = lista.map(c => `
+        <div class="card">
+          <div>
+            <span class="badge">${c.categoria}</span>
+            <div class="descuento">${c.descuento}</div>
+            <h3 class="titulo">${c.titulo}</h3>
+            <p class="cond">${c.condiciones} • Vence: ${c.vencimiento}</p>
+          </div>
+          <div>
+            <div class="codigo-box">${c.codigo}</div>
+            <<a class="btn-ver" href="${c.link}" target="_blank" rel="nofollow sponsored" onclick="if('${c.codigo}'.toLowerCase()!=='sin código'){navigator.clipboard.writeText('${c.codigo}');this.innerText='¡Código copiado! Abriendo...';this.style.background='#00a650';}">Copiar código e ir a Mercado Libre</a>
+
+          </div>
+        </div>
+      `).join("");
+    }
+
+    cargarCupones();
+  </script>
+</body>
+</html>
