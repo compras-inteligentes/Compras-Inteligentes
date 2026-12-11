@@ -25,16 +25,17 @@
     box-shadow: 0 10px 25px rgba(45, 50, 119, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.6);
   }
-  .avatar {
-    width: 82px;
-    height: 82px;
+    .avatar {
+    width: 115px;
+    height: 115px;
     border-radius: 50%;
     object-fit: cover;
     border: 4px solid #ffffff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    margin-bottom: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    margin-bottom: 14px;
     background: #fff;
   }
+
   h1 { margin: 0 0 8px; font-size: 28px; font-weight: 900; color: #2d3277; letter-spacing: -0.5px; }
   p.sub { margin: 0 auto; max-width: 540px; font-size: 15px; color: #334155; line-height: 1.4; }
   .buscador-box { max-width: 480px; margin: 18px auto 0; }
@@ -80,18 +81,28 @@
   }
   .btn-red:hover { background: #2d3277; color: #ffffff; }
   .disclaimer { font-size: 12px; line-height: 1.5; max-width: 740px; margin: 0 auto; color: #64748b; }
+    body.oscuro { background: #0f172a; color: #f1f5f9; }
+  body.oscuro .card, body.oscuro footer { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+  body.oscuro .titulo, body.oscuro .descuento { color: #f8fafc; }
+  body.oscuro .cond, body.oscuro .disclaimer { color: #94a3b8; }
+  body.oscuro .codigo-box { background: #0f172a; color: #60a5fa; border-color: #3b82f6; }
+  body.oscuro .btn-cat { background: #1e293b; border-color: #334155; color: #cbd5e1; }
 </style>
 
 </head>
 <body>
 
-  <header>
+    <header style="position: relative;">
+    <button onclick="document.body.classList.toggle('oscuro'); this.innerText = document.body.classList.contains('oscuro') ? '☀️ Modo claro' : '🌙 Modo oscuro';" style="position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.85); border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; color: #2d3277;">🌙 Modo oscuro</button>
     <img src="logo.png" alt="Compras Inteligentes" class="avatar">
-    <h1>Cupones Destacados</h1>
+    <h1>Compras Inteligentes</h1>
+    <p style="margin: 0 0 8px; font-size: 18px; font-weight: 700; color: #2d3277;">Ofertas y Cupones Destacados</p>
     <p class="sub">Seleccioná tu categoría, copiá el código y aprovechá los descuentos vigentes</p>
-<div class="buscador-box">
-  <input type="text" id="buscador" placeholder="Buscar cupón, marca o categoría..." oninput="buscarCupones(this.value)">
-</div>
+    <div class="buscador-box">
+      <input type="text" id="buscador" placeholder="Buscar cupón, marca o categoría..." oninput="buscarCupones(this.value)">
+    </div>
+  </header>
+
 
 </header>
 
