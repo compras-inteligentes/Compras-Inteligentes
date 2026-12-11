@@ -68,6 +68,18 @@
   }
   .btn-ver:hover { background: #2563eb; }
   #estado { text-align: center; color: #64748b; margin-top: 40px; }
+  footer {
+    max-width: 920px; margin: 45px auto 0; background: #ffffff; padding: 24px 20px;
+    border-radius: 16px; border: 1px solid #e2e8f0; text-align: center; color: #64748b;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  }
+  .redes { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+  .btn-red {
+    text-decoration: none; background: #f1f5f9; color: #2d3277; font-weight: 700;
+    font-size: 13px; padding: 8px 16px; border-radius: 20px; border: 1px solid #cbd5e1;
+  }
+  .btn-red:hover { background: #2d3277; color: #ffffff; }
+  .disclaimer { font-size: 12px; line-height: 1.5; max-width: 740px; margin: 0 auto; color: #64748b; }
 </style>
 
 </head>
@@ -86,6 +98,16 @@
   <div class="filtros" id="filtros"></div>
   <div class="grid" id="contenedor"></div>
   <p id="estado">Cargando cupones...</p>
+  <footer>
+    <div class="redes">
+      <a class="btn-red" href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn-red" href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a>
+      <a class="btn-red" href="https://t.me" target="_blank" rel="noopener">Canal de Telegram</a>
+    </div>
+    <p class="disclaimer">
+      <strong>Aviso de transparencia:</strong> Este sitio funciona únicamente como guía informativa de ofertas y cupones seleccionados, sin obligación de compra. Al hacer clic en los enlaces serás redirigido a <strong>Mercado Libre Argentina</strong>, plataforma donde se concretan las operaciones bajo su sistema de <em>Compra Protegida</em>. Como participante del Programa de Afiliados de Mercado Libre, este sitio puede recibir una comisión por compras elegibles sin costo adicional para vos. Los precios, disponibilidad, envíos, garantías y eventuales reclamos son gestionados exclusivamente por los vendedores y Mercado Libre.
+    </p>
+  </footer>
 
   <script>
     // PEGÁ TU ENLACE CSV ENTRE LAS COMILLAS DE ABAJO:
@@ -126,7 +148,7 @@
           condiciones: f[4] || "",
           vencimiento: f[5] || "2099-12-31",
           link: f[6] || "#"
-        })).filter(c => c.titulo && c.vencimiento >= hoy);
+        })).filter(c => c.titulo && c.vencimiento >= hoy).reverse();
 
         document.getElementById("estado").style.display = "none";
         crearFiltros();
@@ -198,7 +220,8 @@ function buscarCupones(texto) {
       </div>
       <div>
         <div class="codigo-box">${c.codigo}</div>
-        <a class="btn-ver" href="${c.link}" target="_blank" rel="nofollow sponsored" onclick="if('${c.codigo}'.toLowerCase()!=='sin código'){navigator.clipboard.writeText('${c.codigo}');this.innerText='¡Código copiado! Abriendo...';this.style.background='#00a650';}">Copiar código e ir a Mercado Libre</a>
+        <a class="btn-ver" href="${c.link}" target="_blank" rel="nofollow sponsored" onclick="if('${c.codigo}'.toLowerCase()!=='sin código'){navigator.clipboard.writeText('${c.codigo}');this.innerText='¡Código copiado! Abriendo...';this.style.background='#00a650';}">${c.codigo.toLowerCase() === 'sin código' ? 'Ver oferta en Mercado Libre' : 'Copiar código e ir a Mercado Libre'}</a>
+
       </div>
     </div>
   `).join("");
