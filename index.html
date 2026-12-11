@@ -218,8 +218,10 @@ function buscarCupones(texto) {
         <p class="cond">${c.condiciones} • Vence: ${c.vencimiento}</p>
       </div>
       <div>
-        <div class="codigo-box">${c.codigo.toLowerCase() === 'sin código' ? '' : `<div class="codigo-box">${c.codigo}</div>`}
-        <a class="btn-ver" href="${c.link}" target="_blank" rel="nofollow sponsored" onclick="if('${c.codigo}'.toLowerCase()!=='sin código'){navigator.clipboard.writeText('${c.codigo}');this.innerText='¡Código copiado! Abriendo...';this.style.background='#00a650';}">${c.codigo.toLowerCase() === 'sin código' ? 'Ver oferta en Mercado Libre' : 'Copiar código e ir a Mercado Libre'}</a>
+        <div class="codigo-box">${!c.codigo || c.codigo.toLowerCase().includes('sin c') ? '' : `<div class="codigo-box">${c.codigo}</div>`}
+
+        <a class="btn-ver" href="${c.link}" target="_blank" rel="nofollow sponsored" onclick="if(this.innerText.includes('Copiar')){navigator.clipboard.writeText('${c.codigo}');this.innerText='¡Código copiado! Abriendo...';this.style.background='#00a650';}">${!c.codigo || c.codigo.toLowerCase().includes('sin c') ? 'Ver oferta en Mercado Libre' : 'Copiar código e ir a Mercado Libre'}</a>
+
 
       </div>
     </div>
