@@ -220,7 +220,7 @@
           <div>
                     ${!c.codigo || c.codigo.toLowerCase().includes('sin c') ? '' : `<div class="codigo-box">${c.codigo}</div>`}
         <a class="btn-ver" href="${c.link}" target="_blank" rel="nofollow sponsored" onclick="if(this.innerText.includes('Copiar')){navigator.clipboard.writeText('${c.codigo}');this.innerText='¡Código copiado! Abriendo...';this.style.background='#00a650';}">${!c.codigo || c.codigo.toLowerCase().includes('sin c') ? 'Ir a Mercado Libre' : 'Copiar código e ir a Mercado Libre'}</a>
-        <a class="btn-wsp" href="https://whatsapp.com{encodeURIComponent('🔥 Mirá este descuento en Mercado Libre: ' + c.descuento + ' en ' + c.titulo + (!c.codigo || c.codigo.toLowerCase().includes('sin c') ? '' : ' (Cupón: ' + c.codigo + ')') + ' 👉 https://github.io')}" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a>
+        <a class="btn-wsp" href="#" onclick="event.preventDefault(); const msg = '🔥 Mirá este descuento en Mercado Libre: ' + '${c.descuento}' + ' en ' + '${c.titulo}' + ('${c.codigo}'.toLowerCase().includes('sin c') ? '' : ' (Cupón: ' + '${c.codigo}' + ')') + ' 👉 https://github.io'; window.open('https://wa.me' + encodeURIComponent(msg), '_blank');">📲 Compartir por WhatsApp</a>
 
           </div>
         </div>
@@ -253,9 +253,7 @@ function buscarCupones(texto) {
         <div class="codigo-box">${!c.codigo || c.codigo.toLowerCase().includes('sin c') ? '' : `<div class="codigo-box">${c.codigo}</div>`}
 
         <a class="btn-ver" href="${c.link}" target="_blank" rel="nofollow sponsored" onclick="if(this.innerText.includes('Copiar')){navigator.clipboard.writeText('${c.codigo}');this.innerText='¡Código copiado! Abriendo...';this.style.background='#00a650';}">${!c.codigo || c.codigo.toLowerCase().includes('sin c') ? 'Ver oferta en Mercado Libre' : 'Copiar código e ir a Mercado Libre'}</a>
-        <a class="btn-wsp" href="https://whatsapp.com{encodeURIComponent('🔥 Mirá este descuento en Mercado Libre: ' + c.descuento + ' en ' + c.titulo + (!c.codigo || c.codigo.toLowerCase().includes('sin c') ? '' : ' (Cupón: ' + c.codigo + ')') + ' 👉 https://github.io')}" target="_blank" rel="noopener">📲 Compartir por WhatsApp</a>
-
-
+        <a class="btn-wsp" href="#" onclick="event.preventDefault(); const msg = '🔥 Mirá este descuento en Mercado Libre: ' + '${c.descuento}' + ' en ' + '${c.titulo}' + ('${c.codigo}'.toLowerCase().includes('sin c') ? '' : ' (Cupón: ' + '${c.codigo}' + ')') + ' 👉 https://github.io'; window.open('https://wa.me' + encodeURIComponent(msg), '_blank');">📲 Compartir por WhatsApp</a>
       </div>
     </div>
   `).join("");
