@@ -265,9 +265,11 @@ function compartirWsp(e, btn) {
   const codBox = card.querySelector('.codigo-box');
   const cup = codBox ? ' (Cupón: ' + codBox.innerText + ')' : '';
   const msg = '🔥 Mirá este descuento en Mercado Libre: ' + desc + ' en ' + tit + cup + ' 👉 https://github.io';
-  window.open('https://' + 'wa.me/?text=' + encodeURIComponent(msg), '_blank');
+  const esCelular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const dominio = esCelular ? 'https://whatsapp.com' : 'https://whatsapp.com';
+  window.open('https://' + dominio + '/send?text=' + encodeURIComponent(msg), '_blank');
 }
-    cargarCupones();
+cargarCupones();
   </script>
 </body>
 </html>
