@@ -257,7 +257,16 @@ function buscarCupones(texto) {
     </div>
   `).join("");
 }
-
+function compartirWsp(e, btn) {
+  e.preventDefault();
+  const card = btn.closest('.card');
+  const desc = card.querySelector('.descuento').innerText;
+  const tit = card.querySelector('.titulo').innerText;
+  const codBox = card.querySelector('.codigo-box');
+  const cup = codBox ? ' (Cupón: ' + codBox.innerText + ')' : '';
+  const msg = '🔥 Mirá este descuento en Mercado Libre: ' + desc + ' en ' + tit + cup + ' 👉 https://github.io';
+  window.open('https://' + 'wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
     cargarCupones();
   </script>
 </body>
