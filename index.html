@@ -287,9 +287,7 @@ function compartirWsp(e, btn) {
 function abrirCanal(e) {
   e.preventDefault();
   const idCanal = "0029Vb9qvRSGehERNxqXww0f";
-  const esCelular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  const host = esCelular ? 'whatsapp.com' : 'web.whatsapp.com';
-  window.open('https://' + host + '/channel/' + idCanal, '_blank');
+  window.open('https://www.whatsapp.com/channel/' + idCanal, '_blank');
 }
 cargarCupones();
   </script>
