@@ -267,7 +267,7 @@ function compartirWsp(e, btn) {
   const msg = '🔥 Mirá este descuento en Mercado Libre: ' + desc + ' en ' + tit + cup + ' 👉 https://github.io';
   const esCelular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   const sub = esCelular ? 'api' : 'web';
-  window.open('https://' + sub + 'about:sanitized' + encodeURIComponent(msg), '_blank');
+    window.open('https://' + sub + '.whatsapp.com/send?text=' + encodeURIComponent(msg), '_blank');
 }
 cargarCupones();
   </script>
