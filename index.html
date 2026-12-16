@@ -133,7 +133,7 @@
       <input type="text" id="buscador" placeholder="Buscar cupón, marca o categoría..." oninput="buscarCupones(this.value)">
     </div>
         <div class="canal-banner">
-      <a class="btn-canal" href="https://whatsapp.com/channel/0029Vb9qvRSGehERNxqXww0f" target="_blank" rel="noopener">🔔 Recibir alertas de ofertas en WhatsApp</a>
+      <a class="btn-canal" href="#" onclick="abrirCanal(event)">🔔 Recibir alertas de ofertas en WhatsApp</a>
     </div>
 </header>
 
@@ -146,7 +146,7 @@
   <footer>
         <div class="redes">
       <a class="btn-red" href="https://instagram.com" target="_blank" rel="noopener">Seguinos en Instagram</a>
-      <a class="btn-red" href="https://whatsapp.com/channel/0029Vb9qvRSGehERNxqXww0f" target="_blank" rel="noopener">Canal de WhatsApp</a>
+      <a class="btn-red" href="#" onclick="abrirCanal(event)">Canal de WhatsApp</a>
     </div>
 
     <p class="disclaimer">
@@ -283,6 +283,13 @@ function compartirWsp(e, btn) {
   const esCelular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   const sub = esCelular ? 'api' : 'web';
     window.open('https://' + sub + '.whatsapp.com/send?text=' + encodeURIComponent(msg), '_blank');
+}
+function abrirCanal(e) {
+  e.preventDefault();
+  const idCanal = "0029Vb9qvRSGehERNxqXww0f";
+  const esCelular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const host = esCelular ? 'whatsapp.com' : 'web.whatsapp.com';
+  window.open('https://' + host + '/channel/' + idCanal, '_blank');
 }
 cargarCupones();
   </script>
